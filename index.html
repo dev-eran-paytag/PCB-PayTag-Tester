@@ -51,6 +51,7 @@
                  padding: 8px 18px; font: inherit; font-weight: 600; cursor: pointer; }
   .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
   h3 { font-size: 15px; margin: 18px 0 8px; }
+  a code { white-space: nowrap; }
   code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
 </style>
 </head>
@@ -166,7 +167,7 @@ function howHtml(t, rel, file) {
     return `<ol><li>${t.s1}</li><li>${t.s2}</li><li>${t.s3}</li><li>${t.s4}</li></ol><div class="note">${t.warn}</div>`;
   }
   const name = file ? file.name : "mini_a_test_console-linux-v*";
-  const links = setupFiles(rel || {}).map((a, i) => a ? `<a href="${a.browser_download_url}">${a.name}</a>` : ["setup-linux.sh", "99-mini-a-tester.rules"][i]).join(", ");
+  const links = setupFiles(rel || {}).map((a, i) => a ? `<a href="${a.browser_download_url}"><code>${a.name}</code></a>` : `<code>${["setup-linux.sh", "99-mini-a-tester.rules"][i]}</code>`).join(", ");
   const fill = x => x.replace(/\{name\}/g, name).replace("{files}", links);
   return `<h3>${t.ubuntu}</h3><ol><li>${t.l1}</li><li>${fill(t.l2)}</li><li>${t.l3}</li><li>${t.l4}</li><li>${fill(t.l5)}</li><li>${t.s4}</li></ol><div class="note">${t.logout}</div>`;
 }
