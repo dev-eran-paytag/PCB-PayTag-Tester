@@ -52,6 +52,8 @@
   .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
   h3 { font-size: 15px; margin: 18px 0 8px; }
   a code { white-space: nowrap; }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 8px 0 4px; overflow-x: auto; }
+  pre code { font-size: 13px; white-space: pre; }
   code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
 </style>
 </head>
@@ -111,11 +113,10 @@ const T = {
     s4: "The version is shown in the app and written into every report. Always use the latest version from this page.",
     warn: '<strong>Windows warning?</strong> If Windows SmartScreen says "Windows protected your PC", click <em>More info</em> → <em>Run anyway</em>. The app is not code-signed yet.',
     ubuntu: "Ubuntu 24.04 or newer",
-    l1: 'Install the window libraries: <code>sudo apt install python3-gi gir1.2-webkit2-4.1</code>',
-    l2: 'Download the Linux file above and the two setup files into the same folder: {files}.',
-    l3: 'Run <code>bash setup-linux.sh</code> once. It asks for your password and gives your user access to the tester\'s USB port.',
-    l4: '<strong>Log out and log back in</strong> (needed once, see the note below).',
-    l5: 'Make the file executable and start it: <code>chmod +x {name}</code> then <code>./{name}</code>. Connect the tester by USB. Reports are saved next to the file.',
+    l1: 'Download the Linux file above and the two setup files into the same folder: {files}.',
+    l2: 'Open a terminal in that folder and run this once (it asks for your password and gives your user access to the tester\'s USB port):',
+    l3: '<strong>Log out and log back in</strong> (needed once, see the note below).',
+    l4: 'Start the tester (connect it by USB first; reports are saved next to the file):',
     logout: '<strong>Why log out and in?</strong> The setup adds you to the <code>dialout</code> group, which allows access to USB serial ports. Linux only applies a new group at login, so until you log out and back in the app cannot open the tester ("Permission denied").',
     noneOs: "No Linux release yet", noneOsMeta: "The Linux version will appear here with the next stable release.",
     help: "Problems? Contact the mini-A team.", all: "All releases",
@@ -133,11 +134,10 @@ const T = {
     s4: "版本号显示在程序中，并写入每份测试报告。请始终使用本页面上的最新版本。",
     warn: "<strong>出现 Windows 警告？</strong>如果 Windows SmartScreen 提示“Windows 已保护你的电脑”，请点击<em>更多信息</em> → <em>仍要运行</em>。本程序暂未进行代码签名。",
     ubuntu: "Ubuntu 24.04 或更高版本",
-    l1: "安装窗口所需的库：<code>sudo apt install python3-gi gir1.2-webkit2-4.1</code>",
-    l2: "将上方的 Linux 文件和两个安装文件下载到同一个文件夹：{files}。",
-    l3: "运行一次 <code>bash setup-linux.sh</code>。它会要求输入密码，并授予当前用户访问测试器 USB 端口的权限。",
-    l4: "<strong>注销并重新登录</strong>（只需一次，见下方说明）。",
-    l5: "赋予文件执行权限并启动：<code>chmod +x {name}</code>，然后 <code>./{name}</code>。用 USB 连接测试器。测试报告保存在该文件旁边。",
+    l1: "将上方的 Linux 文件和两个安装文件下载到同一个文件夹：{files}。",
+    l2: "在该文件夹中打开终端，运行一次下面的命令（会要求输入密码，并授予当前用户访问测试器 USB 端口的权限）：",
+    l3: "<strong>注销并重新登录</strong>（只需一次，见下方说明）。",
+    l4: "启动测试器（请先用 USB 连接；测试报告保存在该文件旁边）：",
     logout: "<strong>为什么要注销并重新登录？</strong>安装脚本会将你加入 <code>dialout</code> 用户组，该组可访问 USB 串口。Linux 只在登录时应用新的用户组，所以在重新登录之前，程序无法打开测试器（提示 “Permission denied”）。",
     noneOs: "暂无 Linux 版本", noneOsMeta: "Linux 版本将随下一个正式版本显示在这里。",
     help: "遇到问题？请联系 mini-A 团队。", all: "全部版本",
@@ -169,7 +169,10 @@ function howHtml(t, rel, file) {
   const name = file ? file.name : "mini_a_test_console-linux-v*";
   const links = setupFiles(rel || {}).map((a, i) => a ? `<a href="${a.browser_download_url}"><code>${a.name}</code></a>` : `<code>${["setup-linux.sh", "99-mini-a-tester.rules"][i]}</code>`).join(", ");
   const fill = x => x.replace(/\{name\}/g, name).replace("{files}", links);
-  return `<h3>${t.ubuntu}</h3><ol><li>${t.l1}</li><li>${fill(t.l2)}</li><li>${t.l3}</li><li>${t.l4}</li><li>${fill(t.l5)}</li><li>${t.s4}</li></ol><div class="note">${t.logout}</div>`;
+  const block = c => `<pre><code>${c}</code></pre>`;
+  const setup = block("sudo apt install python3-gi gir1.2-webkit2-4.1\nbash setup-linux.sh");
+  const run = block(`chmod +x ${name}\n./${name}`);
+  return `<h3>${t.ubuntu}</h3><ol><li>${fill(t.l1)}</li><li>${t.l2}${setup}</li><li>${t.l3}</li><li>${t.l4}${run}</li><li>${t.s4}</li></ol><div class="note">${t.logout}</div>`;
 }
 
 function render() {

@@ -15,11 +15,18 @@ If Windows SmartScreen says "Windows protected your PC", click **More info → R
 (the app is not code-signed yet).
 
 ### Linux (Ubuntu 24.04 or newer)
-1. `sudo apt install python3-gi gir1.2-webkit2-4.1`
-2. Download `mini_a_test_console-linux-vX.Y.Z`, `setup-linux.sh` and `99-mini-a-tester.rules` into one folder.
-3. Run `bash setup-linux.sh` once (needs your password).
-4. Log out and back in. The setup adds you to the `dialout` group, and Linux applies a new group only at login.
-5. `chmod +x mini_a_test_console-linux-vX.Y.Z`, then run it. Connect the tester by USB.
+1. Download `mini_a_test_console-linux-vX.Y.Z`, `setup-linux.sh` and `99-mini-a-tester.rules` into one folder.
+2. In a terminal in that folder, run once (asks for your password):
+   ```
+   sudo apt install python3-gi gir1.2-webkit2-4.1
+   bash setup-linux.sh
+   ```
+3. Log out and back in. The setup adds you to the `dialout` group, and Linux applies a new group only at login.
+4. Connect the tester by USB and start it:
+   ```
+   chmod +x mini_a_test_console-linux-vX.Y.Z
+   ./mini_a_test_console-linux-vX.Y.Z
+   ```
 
 Always use the latest version. The version is shown in the app and written into every report.
 
@@ -38,9 +45,16 @@ Only stable, tested versions are published here, automatically, by the release b
 如果 Windows SmartScreen 提示“Windows 已保护你的电脑”，请点击 **更多信息 → 仍要运行**（本程序暂未进行代码签名）。
 
 ### Linux（Ubuntu 24.04 或更高版本）
-1. `sudo apt install python3-gi gir1.2-webkit2-4.1`
-2. 将 `mini_a_test_console-linux-vX.Y.Z`、`setup-linux.sh` 和 `99-mini-a-tester.rules` 下载到同一个文件夹。
-3. 运行一次 `bash setup-linux.sh`（需要输入密码）。
-4. 注销并重新登录。安装脚本会将你加入 `dialout` 用户组，而 Linux 只在登录时应用新的用户组。
-5. `chmod +x mini_a_test_console-linux-vX.Y.Z`，然后运行。用 USB 连接测试器。
+1. 将 `mini_a_test_console-linux-vX.Y.Z`、`setup-linux.sh` 和 `99-mini-a-tester.rules` 下载到同一个文件夹。
+2. 在该文件夹中打开终端，运行一次（会要求输入密码）：
+   ```
+   sudo apt install python3-gi gir1.2-webkit2-4.1
+   bash setup-linux.sh
+   ```
+3. 注销并重新登录。安装脚本会将你加入 `dialout` 用户组，而 Linux 只在登录时应用新的用户组。
+4. 用 USB 连接测试器并启动：
+   ```
+   chmod +x mini_a_test_console-linux-vX.Y.Z
+   ./mini_a_test_console-linux-vX.Y.Z
+   ```
 请始终使用最新版本。版本号显示在程序中，并写入每份测试报告。
